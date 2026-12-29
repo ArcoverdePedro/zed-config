@@ -1,0 +1,32 @@
+// Somado ao base_keymap "VSCode"
+[
+  {
+    // Trazidos do keybindings.json do VS Code
+    "context": "Editor && mode == full",
+    "bindings": {
+      "ctrl-down": "editor::MoveToEndOfParagraph",
+      "ctrl-up": "editor::MoveToStartOfParagraph",
+      "ctrl-shift-down": "editor::SelectToEndOfParagraph",
+      "ctrl-shift-up": "editor::SelectToStartOfParagraph",
+      "ctrl-,": ["editor::MoveToBeginningOfLine", { "stop_at_soft_wraps": true, "stop_at_indent": true }],
+      "ctrl-.": ["editor::MoveToEndOfLine", { "stop_at_soft_wraps": true }],
+      // Ctrl+Shift+, e Ctrl+Shift+. chegam ao Zed como "<" e ">"
+      "ctrl-<": ["editor::SelectToBeginningOfLine", { "stop_at_soft_wraps": true, "stop_at_indent": true }],
+      "ctrl->": ["editor::SelectToEndOfLine", { "stop_at_soft_wraps": true }],
+      // Quick Fix, já que Ctrl+. virou fim de linha
+      "ctrl-k .": "editor::ToggleCodeActions",
+      // Envia a seleção para o Claude, como na extensão do VS Code
+      "alt-k": "agent::AddSelectionToThread"
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      // Mesmos atalhos da extensão Claude Code do VS Code
+      "ctrl-escape": "agent::ToggleFocus",
+      "ctrl-shift-escape": ["agent::NewExternalAgentThread", { "agent": "claude-acp" }],
+      // Mesmo atalho do Remote-SSH
+      "ctrl-alt-o": ["projects::OpenRemote", { "from_existing_connection": false }]
+    }
+  }
+]
